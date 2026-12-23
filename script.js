@@ -40,6 +40,8 @@ async function getQuestions() {
                 ]
             }
         })
+        totalQuestionsSpan.textContent = quizQuestions.length;
+        maxScoreSpan.textContent = quizQuestions.length;
     } catch (error) {
         console.log("Something went wrong:", error)
     }
@@ -48,13 +50,10 @@ async function getQuestions() {
 function shuffleQuestions() {
     quizQuestions.sort(() => Math.random() - 0.5)
 }
+
 let currentQuestionIndex = 0;
 let score = 0;
 let answerDisabled = false;
-
-totalQuestionsSpan.textContent = quizQuestions.length;
-maxScoreSpan.textContent = quizQuestions.length;
-
 
 startBtn.addEventListener('click', async () => {
     await getQuestions();
