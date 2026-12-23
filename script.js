@@ -130,7 +130,9 @@ function showResults() {
         resultMsg.textContent = "Good effort ! Keep learning"
     } else if (percentage >= 50) {
         resultMsg.textContent = "Keep studying! You'll get better"
-    }
+    } else {
+    resultMsg.textContent = "Don't give up! Keep practicing and you'll improve.";
+}
 }
 
 restartBtn.addEventListener('click', () => {
