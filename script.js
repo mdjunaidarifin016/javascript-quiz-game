@@ -14,7 +14,13 @@ const resultMsg = document.getElementById('result-message')
 const restartBtn = document.getElementById('restart-btn')
 
 let quizQuestions = [];
-
+function suffleArray(array) {
+    for (i=array.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [array[i],array[j]]=[array[j],array[i]]
+    }
+    return array
+}
 const url = 'https://opentdb.com/api.php?amount=10&type=multiple'
 async function getQuestions() {
     // Validate response...
@@ -34,10 +40,10 @@ async function getQuestions() {
             })
             return {
                 question: problem.question,
-                answers: [
+                answers: suffleArray([
                     correct_answer,
                     ...incorrect_answers
-                ]
+                ])
             }
         })
         totalQuestionsSpan.textContent = quizQuestions.length;
